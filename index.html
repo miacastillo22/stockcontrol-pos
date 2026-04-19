@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockControl POS</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<h1>StockControl POS</h1>
+
+<div class="menu">
+  <button onclick="mostrar('principal')">Inicio</button>
+  <button onclick="mostrar('productos')">Productos</button>
+  <button onclick="mostrar('ventas')">Ventas</button>
+  <button onclick="mostrar('inventario')">Inventario</button>
+  <button onclick="mostrar('entrada')">Entrada</button>
+  <button onclick="mostrar('salida')">Salida</button>
+  <button onclick="mostrar('historial')">Historial</button>
+  <button onclick="mostrar('notificaciones')">Notificaciones</button>
+</div>
+
+<!-- PRINCIPAL -->
+<div id="principal" class="pantalla">
+  <h2>Resumen</h2>
+  <p id="stockTotal"></p>
+  <p id="alertas"></p>
+</div>
+
+<!-- PRODUCTOS -->
+<div id="productos" class="pantalla">
+  <h2>Productos</h2>
+  <input id="nombre" placeholder="Nombre">
+  <input id="precio" placeholder="Precio">
+  <input id="cantidad" placeholder="Cantidad">
+  <button onclick="agregarProducto()">Agregar</button>
+  <ul id="listaProductos"></ul>
+</div>
+
+<!-- VENTAS -->
+<div id="ventas" class="pantalla">
+  <h2>Punto de Venta</h2>
+
+  <input id="buscador" placeholder="Buscar producto..." onkeyup="buscarProducto()">
+
+  <ul id="listaVentas"></ul>
+
+  <h3>Carrito</h3>
+  <ul id="carrito"></ul>
+  <p id="total"></p>
+  <button onclick="finalizarVenta()">Finalizar venta</button>
+</div>
+
+<!-- INVENTARIO -->
+<div id="inventario" class="pantalla">
+  <h2>Inventario</h2>
+  <ul id="listaInventario"></ul>
+</div>
+
+<!-- ENTRADA -->
+<div id="entrada" class="pantalla">
+  <h2>Entrada de productos</h2>
+  <select id="productoEntrada"></select>
+  <input id="cantidadEntrada" placeholder="Cantidad">
+  <button onclick="entradaProducto()">Registrar entrada</button>
+</div>
+
+<!-- SALIDA -->
+<div id="salida" class="pantalla">
+  <h2>Salida de productos</h2>
+  <select id="productoSalida"></select>
+  <input id="cantidadSalida" placeholder="Cantidad">
+  <button onclick="salidaProducto()">Registrar salida</button>
+</div>
+
+<!-- HISTORIAL -->
+<div id="historial" class="pantalla">
+  <h2>Historial</h2>
+  <ul id="historialVentas"></ul>
+</div>
+
+<!-- NOTIFICACIONES -->
+<div id="notificaciones" class="pantalla">
+  <h2>Notificaciones</h2>
+  <ul id="notis"></ul>
+</div>
+
+<!-- ALERTA -->
+<div id="alerta" class="alerta"></div>
+
+<!-- TICKET -->
+<div id="ticket" class="ticket">
+  <h2>🧾 Ticket</h2>
+  <div id="ticketContenido"></div>
+  <button onclick="window.print()">🖨 Imprimir</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
